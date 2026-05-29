@@ -1,0 +1,109 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+@theme inline {
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-2: var(--accent-2);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-silver: var(--silver);
+  --color-deep: var(--deep);
+  --color-surface: var(--surface);
+}
+
+:root {
+  --background: oklch(0.07 0.015 280);
+  --foreground: oklch(0.97 0.005 280);
+  --deep: oklch(0.09 0.02 280);
+  --surface: oklch(0.11 0.025 280);
+  --card: oklch(0.13 0.03 280);
+  --card-foreground: oklch(0.97 0.005 280);
+  --primary: oklch(0.65 0.22 295);
+  --primary-foreground: oklch(0.98 0.005 280);
+  --secondary: oklch(0.18 0.03 280);
+  --secondary-foreground: oklch(0.97 0.005 280);
+  --muted: oklch(0.16 0.025 280);
+  --muted-foreground: oklch(0.72 0.04 270);
+  --accent: oklch(0.65 0.22 295);
+  --accent-foreground: oklch(0.98 0.005 280);
+  --accent-2: oklch(0.78 0.16 305);
+  --silver: oklch(0.72 0.04 270);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.65 0.22 295);
+  --destructive: oklch(0.65 0.25 25);
+  --destructive-foreground: oklch(0.98 0.005 280);
+  --popover: oklch(0.13 0.03 280);
+  --popover-foreground: oklch(0.97 0.005 280);
+  --radius: 1rem;
+
+  --gradient-primary: linear-gradient(135deg, oklch(0.65 0.22 295), oklch(0.78 0.16 305));
+  --gradient-glow: radial-gradient(circle at 50% 0%, oklch(0.65 0.22 295 / 0.25), transparent 70%);
+  --shadow-glow: 0 0 40px oklch(0.65 0.22 295 / 0.45);
+  --shadow-glow-strong: 0 0 80px oklch(0.65 0.22 295 / 0.6);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  ::selection { background: oklch(0.65 0.22 295 / 0.4); color: var(--color-foreground); }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glow { box-shadow: var(--shadow-glow); }
+  .glow-strong { box-shadow: var(--shadow-glow-strong); }
+  .bg-glow { background: var(--gradient-glow); }
+  .bg-gradient-primary { background: var(--gradient-primary); }
+
+  @keyframes aeon-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.5); }
+  }
+  .animate-aeon-pulse { animation: aeon-pulse 2s infinite; }
+
+  @keyframes scroll-line {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+  .animate-scroll-line { animation: scroll-line 2s infinite; }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-marquee { animation: marquee 40s linear infinite; }
+}
